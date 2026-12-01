@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6EEDF">
 <meta name="description" content="Чынгыз менен Лананын нике тоюна чакыруу кат. 27-декабрь 2026, саат 16:00, Prime Banquet Hall, Бишкек.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Чакыруу кат">
@@ -24,7 +26,7 @@
    PICTURE: names inside a gold mihrab arch; ink sketch of the hall
    COLOUR and TYPE: dark chocolate with cream and gold; Amiri for Arabic, Cormorant, Great Vibes for names
    LAYOUT: alternating dark and cream bands joined by arch borders, one centred column */
-:root{color-scheme:light;--dark:#3A2116;--cream:#F6EEDF;--gold:#C9A46A;--ink:#2E1D14;--soft:#3A2116}
+:root{color-scheme:light dark;--dark:#3A2116;--cream:#F6EEDF;--gold:#C9A46A;--ink:#2E1D14;--soft:#3A2116}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--dark) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23C9A46A%27%20stroke-width%3D%271%27%20opacity%3D%27.07%27%3E%3Crect%20x%3D%2720%27%20y%3D%2720%27%20width%3D%2724%27%20height%3D%2724%27/%3E%3Crect%20x%3D%2720%27%20y%3D%2720%27%20width%3D%2724%27%20height%3D%2724%27%20transform%3D%27rotate%2845%2032%2032%29%27/%3E%3Cpath%20d%3D%27M0%2032H8M56%2032H64M32%200V8M32%2056V64%27/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font:18px/1.55 'Cormorant Garamond',Georgia,serif;overflow-x:clip}
@@ -223,6 +225,16 @@ body{background:#6F5646}
 .dark .count span,.dark .grid b{opacity:.85}
 .dark .grid .on{color:var(--ink)}.dark .grid .on::before{background:#F6EEDF}
 .page .btn{min-height:62px;padding:0 44px 3px;background:url(stroke.webp) center/100% 100% no-repeat;border-radius:0;box-shadow:none;color:#FBF5E9}
+</style>
+<style>
+/* The page has ONE look. Declaring dark-mode support (and repeating the light colours for it)
+   stops Samsung Internet / Android "dark mode for websites" from repainting the paper black. */
+@media (prefers-color-scheme:dark){
+html,body{background:#6F5646;color:#2E1D14}
+.page,.light{background-color:#F6EEDF;color:#2E1D14}
+.page .band.dark{background-color:#7C6250;color:#FBF5E9}
+.maker{background:#FFFDF7;color:#1d1d1d}.maker input,.maker select{background:#fff;color:#1d1d1d}
+}
 </style>
 </head>
 <body>
