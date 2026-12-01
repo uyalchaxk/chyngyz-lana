@@ -282,7 +282,7 @@ html,body{background:#6F5646;color:#2E1D14}
   <div class="dua" style="margin-top:72px">
     <div class="orn" aria-hidden="true"><img src="div.webp" width="900" height="161" alt=""></div>
     <p class="wait rv">Сиздерди күтөбүз!</p>
-    <p class="sig rv" id="sig">Урмат менен, Чынгыз жана Лана</p>
+    <p class="sig rv" id="sig">Урматтоо менен, Чынгыз жана Лана</p>
   </div>
     
   </section>
@@ -317,7 +317,7 @@ html,body{background:#6F5646;color:#2E1D14}
     const g = readGuest();
     $('guest').textContent = (g ? g.name : GENERIC) + '!';
     $('txt').textContent = (g ? g.pron : 'Сиздерди') + ' Чынгыз менен Лананын нике тоюна арналган салтанаттуу кечебизге чын ыкластан чакырабыз!';
-    $('sig').textContent = g && g.from === 'm' ? 'Урматтоо менен, Чыныгүл' : 'Урмат менен, Чынгыз жана Лана';
+    $('sig').textContent = g && g.from === 'm' ? 'Урматтоо менен, Чыныгүл' : 'Урматтоо менен, Чынгыз жана Лана';
     $('maker').classList.toggle('on', location.hash === '#jasoo');
   };
   applyGuest();
