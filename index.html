@@ -282,7 +282,7 @@ html,body{background:#6F5646;color:#2E1D14}
   <div class="dua" style="margin-top:72px">
     <div class="orn" aria-hidden="true"><img src="div.webp" width="900" height="161" alt=""></div>
     <p class="wait rv">Сиздерди күтөбүз!</p>
-    <p class="sig rv">Урмат менен, Чынгыз жана Лана</p>
+    <p class="sig rv" id="sig">Урмат менен, Чынгыз жана Лана</p>
   </div>
     
   </section>
@@ -294,6 +294,8 @@ html,body{background:#6F5646;color:#2E1D14}
   <input id="mName" placeholder="Асан байке жана Айгүл эже">
   <label for="mPron">Обращение</label>
   <select id="mPron"><option value="a">Сиздерди — семье, нескольким</option><option value="b">Сизди — одному человеку</option></select>
+  <label for="mFrom">От кого</label>
+  <select id="mFrom"><option value="">Чынгыз и Лана</option><option value="m">Мама — Чыныгүл</option></select>
   <div class="row"><button class="btn" type="submit">Создать и копировать</button><button class="btn ghost" type="button" id="mView">Посмотреть</button></div>
   <output id="mOut">Впишите имя и нажмите «Создать». Ссылка скопируется — отправьте её гостю.</output>
 </form>
@@ -306,15 +308,16 @@ html,body{background:#6F5646;color:#2E1D14}
   const enc = s => Array.from(new TextEncoder().encode(s)).map(b => b.toString(16).padStart(2, '0')).join('');
   const dec = h => { try { return new TextDecoder().decode(new Uint8Array((h.match(/../g) || []).map(x => parseInt(x, 16)))); } catch (e) { return ''; } };
   const readGuest = () => {
-    const m = (location.hash || '').slice(1).match(/^([ab])-([0-9a-f]+)$/i);
+    const m = (location.hash || '').slice(1).match(/^([ab])-([0-9a-f]+)(?:-(m))?$/i);
     if (!m) return null;
     const name = dec(m[2].toLowerCase()).trim();
-    return name ? { name, pron: m[1].toLowerCase() === 'b' ? 'Сизди' : 'Сиздерди' } : null;
+    return name ? { name, pron: m[1].toLowerCase() === 'b' ? 'Сизди' : 'Сиздерди', from: (m[3] || '').toLowerCase() } : null;
   };
   const applyGuest = () => {
     const g = readGuest();
     $('guest').textContent = (g ? g.name : GENERIC) + '!';
     $('txt').textContent = (g ? g.pron : 'Сиздерди') + ' Чынгыз менен Лананын нике тоюна арналган салтанаттуу кечебизге чын ыкластан чакырабыз!';
+    $('sig').textContent = g && g.from === 'm' ? 'Урматтоо менен, Чыныгүл' : 'Урмат менен, Чынгыз жана Лана';
     $('maker').classList.toggle('on', location.hash === '#jasoo');
   };
   applyGuest();
@@ -339,7 +342,7 @@ html,body{background:#6F5646;color:#2E1D14}
   const build = () => {
     const name = $('mName').value.trim();
     if (!name) { $('mOut').textContent = 'Сначала впишите имя гостя.'; return null; }
-    return $('mPron').value + '-' + enc(name);
+    return $('mPron').value + '-' + enc(name) + ($('mFrom').value ? '-' + $('mFrom').value : '');
   };
   $('maker').addEventListener('submit', async e => {
     e.preventDefault();
