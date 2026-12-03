@@ -310,7 +310,9 @@ html,body{background:#6F5646;color:#2E1D14}
   const readGuest = () => {
     const m = (location.hash || '').slice(1).match(/^([ab])-([0-9a-f]+)(?:-(m))?$/i);
     if (!m) return null;
-    const name = dec(m[2].toLowerCase()).trim();
+    const FIX = { 'Ашапа жана Ашата': 'Аяш ата жана Аяш апа', 'Аяш апа жана Аяш ата': 'Аяш ата жана Аяш апа' };
+    let name = dec(m[2].toLowerCase()).trim();
+    name = FIX[name] || name;
     return name ? { name, pron: m[1].toLowerCase() === 'b' ? 'Сизди' : 'Сиздерди', from: (m[3] || '').toLowerCase() } : null;
   };
   const applyGuest = () => {
