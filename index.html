@@ -313,7 +313,7 @@ html,body{background:#6F5646;color:#2E1D14}
   const enc = s => Array.from(new TextEncoder().encode(s)).map(b => b.toString(16).padStart(2, '0')).join('');
   const dec = h => { try { return new TextDecoder().decode(new Uint8Array((h.match(/../g) || []).map(x => parseInt(x, 16)))); } catch (e) { return ''; } };
   const GROUPS = {
-    adakhan: { pron: 'Сиздерди', from: 'm', name: 'Адахан Кимсанбаевич жана тилектештер|Сейит аба|Мамат аке|Ибрагим аке|Айша эже|Замира эже|Канайым эже|Гулзат эже|Рахийла эже|Майрам эже|Назгул эже|Элмурат|Айпери|Ислам|Мирлан|Заир|Закир|Бек|Мухлияс эже|Махабат эже|Шайырбек|Азамат|Нурбек|Нурик|Туташ аке|Алтын жана башкалар' }
+    adakhan: { pron: 'Сиздерди', from: 'm', name: 'Адахан Кимсанбаевич жана тилектештер|Сейит аба|Мамат аке|Ибрагим аке|Айша эже|Замира эже|Канайым эже|Гулзат эже|Рахийла эже|Майрам эже|Назгул эже|Элмурат|Айпери|Ислам|Мирлан|Заир|Закир|Бек|Мухлияс эже|Махабат эже|Шайырбек|Азамат|Нурбек|Нурик|Туташ аке|Токтосун аке|Калдарбек|Замир|Алтын жана башкалар' }
   };
   const readGuest = () => {
     const code = (location.hash || '').slice(1) || (new URLSearchParams(location.search).get('k') || '');
@@ -324,6 +324,7 @@ html,body{background:#6F5646;color:#2E1D14}
     const FIX = { 'Ашапа жана Ашата': 'Аяш ата жана Аяш апа', 'Аяш апа жана Аяш ата': 'Аяш ата жана Аяш апа' };
     let name = dec(m[2].toLowerCase()).trim();
     name = FIX[name] || name;
+    if (name.startsWith('Адахан Кимсанбаевич')) return GROUPS.adakhan;
     return name ? { name, pron: m[1].toLowerCase() === 'b' ? 'Сизди' : 'Сиздерди', from: name.startsWith('Адахан Кимсанбаевич') ? 'm' : (m[3] || '').toLowerCase() } : null;
   };
   const applyGuest = () => {
