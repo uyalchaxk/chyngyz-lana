@@ -136,6 +136,10 @@ button,input,select{font:inherit;color:inherit}
 .dua .orn{margin:0 auto 30px}
 .orn i{width:7px;height:7px;border:1px solid currentColor;transform:rotate(45deg)}
 .lead2{margin:22px auto 0;max-width:330px;font-size:18px;line-height:1.6;font-weight:400}
+.glist{list-style:none;margin:18px auto 0;padding:14px 0 0;max-width:340px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;border-top:1px solid rgba(201,164,106,.5);font-style:italic;font-size:17px;line-height:1.3}
+.glist li{text-align:center}
+.glist li.wide{grid-column:1/-1}
+.glist[hidden]{display:none}
 .couple{display:block;width:min(92%,360px);height:auto;margin:28px auto 0}
 .more{margin-top:24px;font-size:11px;font-weight:500;letter-spacing:.3em}
 .pair{margin:0;font-style:italic;font-weight:400;font-size:clamp(40px,11.5vw,50px);line-height:1.1;color:var(--ink);letter-spacing:0}
@@ -250,6 +254,7 @@ html,body{background:#6F5646;color:#2E1D14}
     <p class="small rv">Нике тоюна чакыруу</p>
     <h1 class="script rv">Урматтуу</h1>
     <p class="guest2 rv" id="guest">тууган-туушкандар, дос-курбулар!</p>
+    <ul class="glist rv" id="glist" hidden></ul>
     <div class="orn rv" aria-hidden="true"><img src="div.webp" width="900" height="161" alt=""></div>
     <p class="lead2 rv" id="txt">Сиздерди Чынгыз менен Лананын нике тоюна арналган салтанаттуу кечебизге чын ыкластан чакырабыз!</p>
     <div class="rv art"><img class="couple" src="couple.webp" width="820" height="806" alt="Ак калпак кийген күйөө жана жоолук, фата салынган колукту кол кармашып баратышат"></div>
@@ -317,7 +322,11 @@ html,body{background:#6F5646;color:#2E1D14}
   };
   const applyGuest = () => {
     const g = readGuest();
-    $('guest').textContent = (g ? g.name : GENERIC) + '!';
+    const parts = g ? g.name.split('|').map(x => x.trim()).filter(Boolean) : [GENERIC];
+    $('guest').textContent = parts[0] + '!';
+    const ul = $('glist'); ul.innerHTML = '';
+    parts.slice(1).forEach((x, i, a) => { const li = document.createElement('li'); li.textContent = x; if (i === a.length - 1 && a.length % 2 === 1) li.className = 'wide'; ul.appendChild(li); });
+    ul.hidden = parts.length < 2;
     $('txt').textContent = (g ? g.pron : 'Сиздерди') + ' Чынгыз менен Лананын нике тоюна арналган салтанаттуу кечебизге чын ыкластан чакырабыз!';
     $('sig').textContent = g && g.from === 'm' ? 'Урматтоо менен, Чыныгүл' : 'Урматтоо менен, Чынгыз жана Лана';
     $('maker').classList.toggle('on', location.hash === '#jasoo');
