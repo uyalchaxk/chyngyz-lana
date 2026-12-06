@@ -316,9 +316,10 @@ html,body{background:#6F5646;color:#2E1D14}
     adakhan: { pron: 'Сиздерди', from: '', name: 'Адахан Кимсанбаевич жана тилектештер|Сейит аба|Мамат аке|Ибрагим аке|Айша эже|Замира эже|Канайым эже|Гулзат эже|Рахийла эже|Майрам эже|Назгул эже|Элмурат|Айпери|Ислам|Мирлан|Заир|Закир|Бек|Мухлияс эже|Махабат эже|Шайырбек|Азамат|Нурбек|Нурик|Туташ аке|Алтын жана башкалар' }
   };
   const readGuest = () => {
-    const gk = (location.hash || '').slice(1).match(/^g-([a-z0-9]+)$/i);
+    const code = (location.hash || '').slice(1) || (new URLSearchParams(location.search).get('k') || '');
+    const gk = code.match(/^g-([a-z0-9]+)$/i);
     if (gk && GROUPS[gk[1].toLowerCase()]) return GROUPS[gk[1].toLowerCase()];
-    const m = (location.hash || '').slice(1).match(/^([ab])-([0-9a-f]+)(?:-(m))?$/i);
+    const m = code.match(/^([ab])-([0-9a-f]+)(?:-(m))?$/i);
     if (!m) return null;
     const FIX = { 'Ашапа жана Ашата': 'Аяш ата жана Аяш апа', 'Аяш апа жана Аяш ата': 'Аяш ата жана Аяш апа' };
     let name = dec(m[2].toLowerCase()).trim();
