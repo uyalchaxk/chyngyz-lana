@@ -140,6 +140,7 @@ button,input,select{font:inherit;color:inherit}
 .glist li{text-align:center}
 .glist li.wide{grid-column:1/-1}
 .glist[hidden]{display:none}
+.glist.one{grid-template-columns:1fr}
 .couple{display:block;width:min(92%,360px);height:auto;margin:28px auto 0}
 .more{margin-top:24px;font-size:11px;font-weight:500;letter-spacing:.3em}
 .pair{margin:0;font-style:italic;font-weight:400;font-size:clamp(40px,11.5vw,50px);line-height:1.1;color:var(--ink);letter-spacing:0}
@@ -313,6 +314,7 @@ html,body{background:#6F5646;color:#2E1D14}
   const enc = s => Array.from(new TextEncoder().encode(s)).map(b => b.toString(16).padStart(2, '0')).join('');
   const dec = h => { try { return new TextDecoder().decode(new Uint8Array((h.match(/../g) || []).map(x => parseInt(x, 16)))); } catch (e) { return ''; } };
   const GROUPS = {
+    tuugan: { pron: 'Сиздерди', from: 'm', cols: 1, name: 'тууган-туушкандар|Айнура жеңе жана үй-бүлөсү|Эмил аба жана Айша жеңе|Айзада чоң апа|Нурлан жана Сапаргүл жеңе|Алмаз жана Элмира жеңе|Максат жана Гүлзина|Курманбек, Нургүл жана башка туугандар' },
     adakhan: { pron: 'Сиздерди', from: 'm', name: 'Адахан Кимсанбаевич жана тилектештер|Сейит аба|Мамат аке|Ибрагим аке|Айша эже|Замира эже|Канайым эже|Гулзат эже|Рахийла эже|Майрам эже|Назгул эже|Элмурат|Айпери|Ислам|Мирлан|Заир|Закир|Бек|Мухлияс эже|Махабат эже|Шайырбек|Азамат|Нурбек|Нурик|Туташ аке|Токтосун аке|Калдарбек|Замир|Алтын жана башкалар' }
   };
   const readGuest = () => {
@@ -334,6 +336,7 @@ html,body{background:#6F5646;color:#2E1D14}
     const ul = $('glist'); ul.innerHTML = '';
     parts.slice(1).forEach((x, i, a) => { const li = document.createElement('li'); li.textContent = x; if (i === a.length - 1 && a.length % 2 === 1) li.className = 'wide'; ul.appendChild(li); });
     ul.hidden = parts.length < 2;
+    ul.classList.toggle('one', !!(g && g.cols === 1));
     $('txt').textContent = (g ? g.pron : 'Сиздерди') + ' Чынгыз менен Лананын нике тоюна арналган салтанаттуу кечебизге чын ыкластан чакырабыз!';
     $('sig').textContent = g && g.from === 'm' ? 'Урматтоо менен, Чыныгүл' : 'Урматтоо менен, Чынгыз жана Лана';
     $('maker').classList.toggle('on', location.hash === '#jasoo');
