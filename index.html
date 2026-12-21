@@ -314,6 +314,7 @@ html,body{background:#6F5646;color:#2E1D14}
   const enc = s => Array.from(new TextEncoder().encode(s)).map(b => b.toString(16).padStart(2, '0')).join('');
   const dec = h => { try { return new TextDecoder().decode(new Uint8Array((h.match(/../g) || []).map(x => parseInt(x, 16)))); } catch (e) { return ''; } };
   const GROUPS = {
+    kudalar: { pron: 'Сиздерди', from: 'm', cols: 1, name: 'Куда-кудагыйлар|Гулбара эже|Акпарали аке жана Мукадас эже|Кубатбек жана Элмира' },
     kudacha: { pron: 'Сиздерди', from: 'm', name: 'Кудачалар|Канышай|Жумадил|Алмазбек|Альбина|Айчүрөк' },
     bir: null,
     tuugan: { pron: 'Сиздерди', from: 'm', cols: 1, name: 'тууган-туушкандар|Айнура жеңе жана үй-бүлөсү|Эмил аба жана Айша жеңе|Айзада чоң апа|Нурлан жана Сапаргүл жеңе|Алмаз жана Элмира жеңе|Максат жана Гүлзина|Курманбек, Нургүл жана башка туугандар' },
